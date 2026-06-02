@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastering E-commerce Growth | Google Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off: #f8f9ff;
+    --light: #eef1ff;
+    --border: #e0e4f0;
+    --text: #1a1d2e;
+    --muted: #6b7280;
+    --g-blue: #1a73e8;
+    --g-red: #ea4335;
+    --g-yellow: #fbbc04;
+    --g-green: #34a853;
+    --dark: #0d1117;
+    --price: #1a73e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+  }
+
+  .g-dots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .g-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+  .nav-cta {
+    background: var(--g-blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover { background: #1557b0; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0f1f3d 50%, #0d1117 100%);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(26,115,232,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,115,232,0.15);
+    border: 1px solid rgba(26,115,232,0.3);
+    color: #74a9ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    color: #fff;
+    line-height: 1.15;
+    max-width: 900px;
+    margin: 0 auto 24px;
+  }
+
+  .hero h1 span { color: #74a9ff; }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .price-block {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .price-old {
+    font-size: 18px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .price-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32px;
+  }
+
+  .enroll-btn {
+    background: var(--g-blue);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 20px 48px;
+    width: 100%;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .enroll-btn:hover {
+    background: #1557b0;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(26,115,232,0.4);
+  }
+
+  .hero-trust {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 60px; }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--g-blue);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  /* FOR WHO */
+  .for-who {
+    background: var(--off);
+    text-align: center;
+  }
+
+  .for-who h2 { max-width: 700px; margin: 0 auto 16px; }
+  .for-who .section-sub { margin: 0 auto 48px; }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .audience-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: box-shadow 0.2s;
+  }
+
+  .audience-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .audience-icon { font-size: 36px; margin-bottom: 16px; }
+
+  .audience-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .audience-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CURRICULUM */
+  .curriculum { background: var(--white); }
+
+  .module-list {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .module {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .module-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    background: var(--white);
+    transition: background 0.2s;
+  }
+
+  .module-header:hover { background: var(--off); }
+
+  .module-num {
+    width: 36px; height: 36px;
+    background: var(--g-blue);
+    color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .module-title { font-weight: 600; font-size: 15px; flex: 1; }
+  .module-lessons { font-size: 13px; color: var(--muted); }
+
+  .module-topics {
+    padding: 0 24px 20px 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .module-topic {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .module-topic::before { content: '▸'; color: var(--g-blue); }
+
+  /* OUTCOMES */
+  .outcomes {
+    background: var(--dark);
+    color: #fff;
+  }
+
+  .outcomes h2 { color: #fff; max-width: 600px; }
+  .outcomes .section-sub { color: rgba(255,255,255,0.6); }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 800px;
+  }
+
+  .outcome-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .outcome-check {
+    width: 24px; height: 24px;
+    background: rgba(52,168,83,0.2);
+    border: 1px solid rgba(52,168,83,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--g-green);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .outcome-text { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  /* INSTRUCTOR */
+  .instructor {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .instructor-image {
+    background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+    border-radius: 24px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+  }
+
+  .instructor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g-blue);
+    margin-bottom: 20px;
+  }
+
+  .instructor h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .instructor-role {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .instructor p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .instructor-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .i-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--g-blue);
+  }
+
+  .i-stat-label { font-size: 12px; color: var(--muted); }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--off);
+    text-align: center;
+  }
+
+  .testimonials-section h2 { max-width: 600px; margin: 0 auto 16px; }
+  .testimonials-section .section-sub { margin: 0 auto 48px; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .testi {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: left;
+  }
+
+  .testi-stars { color: var(--g-yellow); font-size: 14px; margin-bottom: 14px; }
+  .testi-text { font-size: 14px; color: #374151; line-height: 1.7; margin-bottom: 20px; }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .t-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .t-name { font-size: 14px; font-weight: 600; }
+  .t-role { font-size: 12px; color: var(--muted); }
+
+  /* CROSS-SELL */
+  .cross-sell {
+    background: var(--white);
+    text-align: center;
+  }
+
+  .cross-sell h2 { max-width: 600px; margin: 0 auto 16px; }
+  .cross-sell .section-sub { margin: 0 auto 48px; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+
+  .product-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .product-body { padding: 20px; }
+  .product-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .product-price { font-size: 14px; color: var(--g-blue); font-weight: 700; }
+  .product-tag { font-size: 11px; color: var(--muted); }
+
+  .product-btn {
+    display: block;
+    margin: 12px 0 0;
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+  }
+
+  .product-btn:hover { background: var(--g-blue); color: #fff; border-color: var(--g-blue); }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: linear-gradient(135deg, #0d1117, #0f1f3d);
+    text-align: center;
+    padding: 100px 60px;
+    color: #fff;
+  }
+
+  .final-cta h2 {
+    color: #fff;
+    font-size: clamp(32px, 4vw, 52px);
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  .final-cta p {
+    color: rgba(255,255,255,0.6);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(52,168,83,0.15);
+    border: 1px solid rgba(52,168,83,0.3);
+    border-radius: 12px;
+    padding: 14px 24px;
+    color: #7ee8a2;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 60px 24px; }
+    .hero { padding: 80px 24px; }
+    .audience-grid, .testi-grid, .products-grid { grid-template-columns: 1fr; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .instructor { grid-template-columns: 1fr; }
+    .instructor-image { display: none; }
+    .final-cta { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="g-dots">
+      <div class="g-dot" style="background:#1a73e8"></div>
+      <div class="g-dot" style="background:#ea4335"></div>
+      <div class="g-dot" style="background:#fbbc04"></div>
+      <div class="g-dot" style="background:#34a853"></div>
+    </div>
+    Google Learning Hub
+  </div>
+  <button class="nav-cta">Enroll Now — ₹4,999</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🏆 Google Certified Program · 2026</div>
+
+  <h1>
+    Mastering <span>E-commerce Growth</span><br>
+    by Google Learning Hub
+  </h1>
+
+  <p class="hero-sub">
+    The complete, data-driven playbook to grow your online store — from first click to repeat customer. Built for real businesses. Backed by Google's analytics framework.
+  </p>
+
+  <div class="price-block">
+    <div class="price-old">₹9,999</div>
+    <div class="price-new">₹4,999</div>
+    <div class="price-note">One-time payment · Lifetime access · Certificate included</div>
+
+    <button class="enroll-btn">Enroll Now & Start Today →</button>
+
+    <div class="hero-trust">
+      <div class="hero-trust-item">✅ 30-day money back</div>
+      <div class="hero-trust-item">🎓 Certificate of completion</div>
+      <div class="hero-trust-item">📱 Mobile + Desktop access</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="for-who">
+  <div class="section-tag">Built for you if...</div>
+  <h2>This course was designed for one type of person: someone serious about e-commerce growth.</h2>
+  <p class="section-sub">Whether you're just starting out or scaling an existing store, this program gives you a clear, proven path forward.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="audience-icon">🛍️</div>
+      <h3>E-commerce Beginners</h3>
+      <p>You want to start an online store but don't know where to begin — with traffic, conversions, or analytics.</p>
+    </div>
+    <div class="audience-card">
+      <div class="audience-icon">📦</div>
+      <h3>D2C Brand Owners</h3>
+      <p>You have a product but your store isn't converting. You want data-backed strategies, not guesswork.</p>
+    </div>
+    <div class="audience-card">
+      <div class="audience-icon">📊</div>
+      <h3>Digital Marketers</h3>
+      <p>You run campaigns but want to tie them to real business outcomes using GA4 and full-funnel thinking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum">
+  <div class="section-tag">What you'll learn</div>
+  <h2>8 Modules. 40+ Lessons.<br>Zero fluff.</h2>
+  <p class="section-sub">Every module is built around real scenarios from Google's own e-commerce data — not theory.</p>
+
+  <div class="module-list">
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">01</div>
+        <div class="module-title">E-commerce Foundations & Market Research</div>
+        <div class="module-lessons">5 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Niche validation with Google Trends</div>
+        <div class="module-topic">Competitive landscape mapping</div>
+        <div class="module-topic">Customer persona development</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">02</div>
+        <div class="module-title">Google Analytics 4 for E-commerce</div>
+        <div class="module-lessons">6 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Setting up GA4 for your store</div>
+        <div class="module-topic">Reading the e-commerce funnel report</div>
+        <div class="module-topic">Identifying high-value product opportunities</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">03</div>
+        <div class="module-title">SEO & Organic Traffic for Product Pages</div>
+        <div class="module-lessons">5 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Keyword research for product listings</div>
+        <div class="module-topic">On-page SEO for e-commerce</div>
+        <div class="module-topic">Building content that drives product discovery</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">04</div>
+        <div class="module-title">Google Ads & Meta Ads for E-commerce</div>
+        <div class="module-lessons">6 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Shopping campaigns & Performance Max</div>
+        <div class="module-topic">Meta catalogue ads & retargeting</div>
+        <div class="module-topic">ROAS optimisation and budget allocation</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">05</div>
+        <div class="module-title">Conversion Rate Optimisation (CRO)</div>
+        <div class="module-lessons">5 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">A/B testing product pages</div>
+        <div class="module-topic">Trust signals and social proof</div>
+        <div class="module-topic">Checkout flow optimisation</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">06</div>
+        <div class="module-title">Email Marketing & Drip Funnels</div>
+        <div class="module-lessons">5 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Building welcome and nurture sequences</div>
+        <div class="module-topic">Cart abandonment recovery automation</div>
+        <div class="module-topic">Segmentation and personalisation</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">07</div>
+        <div class="module-title">Full-Funnel Strategy & Attribution</div>
+        <div class="module-lessons">4 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Multi-touch attribution models</div>
+        <div class="module-topic">Building integrated marketing calendars</div>
+        <div class="module-topic">KPI dashboards and reporting</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">08</div>
+        <div class="module-title">Scaling & Automation</div>
+        <div class="module-lessons">4 lessons</div>
+      </div>
+      <div class="module-topics">
+        <div class="module-topic">Automating your marketing stack</div>
+        <div class="module-topic">Scaling ad spend profitably</div>
+        <div class="module-topic">Building for repeat purchase & loyalty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes">
+  <div class="section-tag" style="color:#74a9ff">After this course, you will...</div>
+  <h2>Leave with a real growth strategy,<br>not just notes.</h2>
+  <p class="section-sub">Every lesson leads to an actionable output you can implement the same week.</p>
+
+  <div class="outcomes-grid">
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Read GA4 data confidently and spot revenue opportunities others miss</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Build a full-funnel marketing strategy across organic, paid and email</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Run Google Ads and Meta Ads campaigns that are profitable from day one</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Design landing pages and email funnels that convert cold traffic into buyers</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Optimise your product pages to reduce drop-off and increase add-to-cart rates</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-check">✓</div>
+      <div class="outcome-text">Earn a Google Learning Hub Certificate to showcase on LinkedIn and your CV</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+  <div class="instructor-image">👩‍💼</div>
+  <div>
+    <div class="instructor-badge">🏅 Lead Instructor</div>
+    <h3>Priya Nair</h3>
+    <p class="instructor-role">Head of Growth Education, Google Learning Hub · Ex-Google Ads Product Team</p>
+    <p>
+      Priya has spent 11 years at Google working across the Ads, Analytics, and Merchant products teams. She's designed growth strategies for 200+ brands globally and now leads Google Learning Hub's e-commerce curriculum — bringing real-world Google data and frameworks into every lesson.
+    </p>
+    <div class="instructor-stats">
+      <div>
+        <div class="i-stat-num">12K+</div>
+        <div class="i-stat-label">Students taught</div>
+      </div>
+      <div>
+        <div class="i-stat-num">4.9★</div>
+        <div class="i-stat-label">Instructor rating</div>
+      </div>
+      <div>
+        <div class="i-stat-num">11 yrs</div>
+        <div class="i-stat-label">at Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-tag">What students say</div>
+  <h2>Real results from real students.</h2>
+  <p class="section-sub">Over 12,000 students have taken this course. Here's what a few of them have to say.</p>
+
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"This course paid for itself in the first week. I restructured my product pages using the CRO module and my conversion rate went from 1.2% to 2.9% in 3 weeks."</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:#1a73e8">R</div>
+        <div>
+          <div class="t-name">Vinooth SP</div>
+          <div class="t-role">D2C Brand Owner, Mumbai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I finally understand GA4 — not just surface-level stuff but how to actually use it to make decisions. The funnel analysis module was eye-opening."</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:#34a853">A</div>
+        <div>
+          <div class="t-name">Shwetha MR</div>
+          <div class="t-role">Digital Marketing Manager, Delhi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best ₹4,999 I've ever spent on education. The email funnel templates alone generated ₹80,000 in recovered cart revenue in the first month."</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:#ea4335">V</div>
+        <div>
+          <div class="t-name">Deepika Haralige</div>
+          <div class="t-role">E-commerce Entrepreneur, Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-SELL -->
+<section class="cross-sell">
+  <div class="section-tag">Complete your learning journey</div>
+  <h2>Courses that pair perfectly with this one.</h2>
+  <p class="section-sub">Students who enrolled in this course also added these to their learning path.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background:#e8f0fe">📊</div>
+      <div class="product-body">
+        <div class="product-title">Google Ads Mastery</div>
+        <div class="product-tag">Google Learning Hub · 6 hrs</div>
+        <div class="product-price">₹3,499</div>
+        <button class="product-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:#fce8e6">✉️</div>
+      <div class="product-body">
+        <div class="product-title">Email Marketing Automation</div>
+        <div class="product-tag">Google Learning Hub · 4 hrs</div>
+        <div class="product-price">₹2,999</div>
+        <button class="product-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:#e6f4ea">🎯</div>
+      <div class="product-body">
+        <div class="product-title">SEO for E-commerce</div>
+        <div class="product-tag">Google Learning Hub · 5 hrs</div>
+        <div class="product-price">₹2,499</div>
+        <button class="product-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to grow your store the right way?</h2>
+  <p>Join 12,000+ students who've transformed their e-commerce businesses with Google's own frameworks.</p>
+
+  <button class="enroll-btn" style="max-width:400px;margin:0 auto;display:block">
+    Enroll Now for ₹4,999 →
+  </button>
+
+  <div class="guarantee">
+    🛡️ 30-day money-back guarantee. No questions asked.
+  </div>
+</section>
+
+</body>
+</html>
